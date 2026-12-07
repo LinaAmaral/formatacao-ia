@@ -1,0 +1,155 @@
+.weather-app {
+  min-height: 100svh;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 20px;
+  color: #fff;
+  transition: background 0.6s ease;
+
+  @media (max-width: 1024px) {
+    padding: 32px 16px;
+    gap: 24px;
+  }
+}
+
+.gradient-default {
+  background: linear-gradient(160deg, #6b7280, #374151);
+}
+.gradient-clear {
+  background: linear-gradient(160deg, #8ec5fc, #4b9fe1);
+}
+.gradient-cloudy {
+  background: linear-gradient(160deg, #bdc3c7, #6b7280);
+}
+.gradient-fog {
+  background: linear-gradient(160deg, #d9dee5, #8a97a8);
+}
+.gradient-rain {
+  background: linear-gradient(160deg, #3a5a80, #0d1b2a);
+}
+.gradient-snow {
+  background: linear-gradient(160deg, #ffffff, #bcdcef);
+  color: #1f2937;
+}
+.gradient-storm {
+  background: linear-gradient(160deg, #3a3a4a, #15151f);
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+.search-form button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-form button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.search-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.status {
+  font-size: 16px;
+}
+
+.status-error {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.current {
+  text-align: center;
+}
+
+.current h1 {
+  color: inherit;
+  margin: 0 0 8px;
+}
+
+.temperature {
+  font-size: 64px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1;
+}
+
+.condition {
+  font-size: 20px;
+  margin: 8px 0 0;
+}
+
+.forecast {
+  width: 100%;
+  max-width: 640px;
+}
+
+.forecast h2 {
+  color: inherit;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+.forecast ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.forecast-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  text-align: left;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+}
+
+.forecast-date {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.forecast-wind {
+  text-align: right;
+
+  @media (max-width: 640px) {
+    text-align: left;
+  }
+}
