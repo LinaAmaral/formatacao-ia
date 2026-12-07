@@ -1,2 +1,6 @@
 1) Passo dentro de <prompt> a conteúdo do prompt inicial, dentro de <template> o template de prompt que quero usar e digo:  converta o <prompt> na estrutura do <template> e salve em um arquivo prompt_2.md
 
+2) Depois que meu prompt está pronto posso pedir novas coisas, novas regras.
+
+3) Depois posso dizer: "vocÊ sugere mais alguma coisa" Quando eu faço isso, eu ligo um outro "dijuntor" na LLM.
+
