@@ -1,0 +1,2 @@
+1) Passo dentro de <prompt> a conteúdo do prompt inicial, dentro de <template> o template de prompt que quero usar e digo:  converta o <prompt> na estrutura do <template> e salve em um arquivo prompt_2.md
+
