@@ -4,3 +4,9 @@
 
 3) Depois posso dizer: "vocÊ sugere mais alguma coisa" Quando eu faço isso, eu ligo um outro "dijuntor" na LLM.
 
+4) Padrão das Rules: AGENTS.md (Claude Code ainda suporte .claude/rules/*.md ou CLAUDE.md) Posso fazer um arquivo.md para cada assunto e só referenciar no Agents.md
+
+5) Toda Rule é injetada no System Prompt
+
+
+

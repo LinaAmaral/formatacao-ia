@@ -1,0 +1,109 @@
+openapi: 3.0.3
+info:
+  title: Weather Panel API
+  version: 1.0.0
+  description: Backend that queries Open-Meteo (geocoding and forecast) and returns formatted weather data.
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Server is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: healthy }
+                  timestamp: { type: string, format: date-time }
+  /api/weather:
+    get:
+      summary: Current weather and 7-day forecast
+      description: Provide either `city`, or both `lat` and `lon`. When `city` is present it takes precedence.
+      parameters:
+        - name: city
+          in: query
+          required: false
+          schema: { type: string, maxLength: 100 }
+          example: Curitiba
+        - name: lat
+          in: query
+          required: false
+          schema: { type: number, minimum: -90, maximum: 90 }
+        - name: lon
+          in: query
+          required: false
+          schema: { type: number, minimum: -180, maximum: 180 }
+      responses:
+        '200':
+          description: Weather report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeatherReport'
+        '400':
+          description: Missing or malformed search parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '404':
+          description: City not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '429':
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '500':
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '502':
+          description: Open-Meteo failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+components:
+  schemas:
+    Message:
+      type: object
+      properties:
+        message: { type: string }
+    WeatherCondition:
+      type: string
+      enum: [clear, cloudy, fog, rain, snow, thunderstorm, unknown]
+    WeatherReport:
+      type: object
+      properties:
+        city: { type: string, nullable: true, description: Null when searching by coordinates }
+        country: { type: string, nullable: true }
+        latitude: { type: number }
+        longitude: { type: number }
+        timezone: { type: string }
+        current:
+          type: object
+          properties:
+            temperature: { type: number, description: Degrees Celsius }
+            condition: { $ref: '#/components/schemas/WeatherCondition' }
+            description: { type: string }
+        daily:
+          type: array
+          description: Seven days, starting today
+          items:
+            type: object
+            properties:
+              date: { type: string, format: date }
+              minTemperature: { type: number, description: Degrees Celsius }
+              maxTemperature: { type: number, description: Degrees Celsius }
+              windSpeed: { type: number, description: Maximum wind speed in km/h }
+              condition: { $ref: '#/components/schemas/WeatherCondition' }
+              description: { type: string }
