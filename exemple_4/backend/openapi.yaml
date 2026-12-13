@@ -1,0 +1,81 @@
+openapi: 3.1.0
+info:
+  title: Weather Panel API
+  version: 1.0.0
+paths:
+  /api/weather:
+    get:
+      summary: Clima atual e previsão de 7 dias por cidade ou coordenadas
+      description: Endpoint público (sem autenticação nem API key), limitado a 60 requisições por minuto por IP.
+      parameters:
+        - { name: city, in: query, required: false, schema: { type: string, maxLength: 100 }, description: Tem prioridade sobre lat/lon. }
+        - { name: lat, in: query, required: false, schema: { type: number, minimum: -90, maximum: 90 } }
+        - { name: lon, in: query, required: false, schema: { type: number, minimum: -180, maximum: 180 } }
+      responses:
+        "200":
+          description: Relatório do clima
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WeatherReport" }
+        "400": { $ref: "#/components/responses/Error", description: Parâmetro de busca ausente ou inválido }
+        "404": { $ref: "#/components/responses/Error", description: Cidade não encontrada }
+        "405": { $ref: "#/components/responses/Error", description: Método não permitido }
+        "429": { $ref: "#/components/responses/Error", description: Limite de requisições excedido }
+        "500": { $ref: "#/components/responses/Error", description: Erro inesperado }
+        "502": { $ref: "#/components/responses/Error", description: Falha na Open-Meteo }
+  /health:
+    get:
+      summary: Verificação de saúde
+      responses:
+        "200": { description: Servidor ativo }
+        "405": { $ref: "#/components/responses/Error", description: Método não permitido }
+components:
+  responses:
+    Error:
+      description: Erro
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [message]
+            properties:
+              message: { type: string }
+  schemas:
+    Condition:
+      type: object
+      required: [category, description]
+      properties:
+        category: { type: string, enum: [clear, cloudy, fog, rain, snow, storm] }
+        description: { type: string }
+    DailyForecast:
+      type: object
+      required: [date, minTemperature, maxTemperature, windSpeed, condition]
+      properties:
+        date: { type: string, format: date }
+        minTemperature: { type: number, description: °C }
+        maxTemperature: { type: number, description: °C }
+        windSpeed: { type: number, description: km/h }
+        condition: { $ref: "#/components/schemas/Condition" }
+    WeatherReport:
+      type: object
+      required: [city, country, coordinates, current, forecast]
+      properties:
+        city: { type: [string, "null"], description: null quando o nome não é identificado pelas coordenadas }
+        country: { type: [string, "null"] }
+        coordinates:
+          type: object
+          required: [latitude, longitude]
+          properties:
+            latitude: { type: number }
+            longitude: { type: number }
+        current:
+          type: object
+          required: [temperature, condition]
+          properties:
+            temperature: { type: number, description: °C }
+            condition: { $ref: "#/components/schemas/Condition" }
+        forecast:
+          type: array
+          minItems: 7
+          maxItems: 7
+          items: { $ref: "#/components/schemas/DailyForecast" }

@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "writing-skills": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "643be51e7cc3dc5a257f0a0512b55516744399a2a9ed8a5945cb94ac63efb615",
+      "skillPath": "skills/mine/writing-skills/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

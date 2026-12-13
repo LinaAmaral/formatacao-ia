@@ -8,5 +8,15 @@
 
 5) Toda Rule é injetada no System Prompt
 
+6) Skills: É uma pasta com um arquivo skills.md dentro (self contained)
+
+7) Pra todo mundo é as skills vivem em .agents/skill e para a anthropic vivem em .clound/skills
+
+8) A skills não é carrega inteira no system prompt, apenas o frontmatter (cabeçalho)
+
+9) Skills também podem ser usadas para processos específicos, e não apenas guard rails (ex. processo de code review, de qa)
+
+10) https://www.skills.sh/ github.com/pedronauck/skills (ga-report gera um report de qa)
+
 
 
